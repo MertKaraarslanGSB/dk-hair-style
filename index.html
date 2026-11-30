@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DK Hair Style | Saçınıza Değer Katın</title>
+  <meta name="description" content="DK Hair Style — Saçınıza Değer Katın. Saç kesimi, sakal tıraşı ve fön için sıra beklemeden online randevu alın." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="DK Hair Style | Saçınıza Değer Katın" />
+  <meta property="og:description" content="Randevunu saniyeler içinde kolayca al, dükkanda sıra beklemeden kaliteli saç ve sakal kesiminin keyfini çıkar." />
+  <meta property="og:image" content="banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070708" />
+  <link rel="icon" href="logo.png" />
+
+  <!-- Yazı Tipleri: Montserrat (gövde), Cinzel (marka), Great Vibes (imza vurgusu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) + Tema Ayarları -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { 950: '#070708', 900: '#0c0c0e', 850: '#111114', 800: '#16161a', 700: '#1e1e23', 600: '#2a2a31' },
+            gold: { 50: '#fbf7eb', 100: '#f5eacb', 200: '#f0d78c', 300: '#e8c972', 400: '#e2be62', 500: '#d4af37', 600: '#b8902c', 700: '#8f6e22', 800: '#654d18', 900: '#3d2f10' }
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+            script: ['"Great Vibes"', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="bg-ink-950 font-sans text-zinc-300 antialiased">
+
+  <!-- =====================================================================
+       1) VİTRİN (MÜŞTERİ) GÖRÜNÜMÜ
+       ===================================================================== -->
+  <div id="site-view">
+
+    <!-- ---------- ÜST MENÜ (NAVBAR) ---------- -->
+    <header id="navbar" class="fixed inset-x-0 top-0 z-40 transition-all duration-500">
+      <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Ana menü">
+        <!-- Logo + Dükkan adı -->
+        <a href="#top" class="group flex items-center gap-3">
+          <span class="logo-badge"><img src="logo.png" data-asset="logo" alt="DK Hair Style logosu" class="asset-img" /></span>
+          <span class="leading-none">
+            <span class="block font-display text-lg font-semibold tracking-[0.22em] text-gold-gradient">DK HAIR</span>
+            <span class="-mt-0.5 block font-script text-xl text-gold-300">Style</span>
+          </span>
+        </a>
+
+        <!-- Masaüstü menü -->
+        <div class="hidden items-center gap-8 lg:flex">
+          <a href="#hizmetler" class="nav-link">Hizmetler</a>
+          <a href="#hakkimizda" class="nav-link">Hakkımızda</a>
+          <a href="#iletisim" class="nav-link">İletişim / Konum</a>
+          <a href="#randevu" class="btn btn-gold">
+            <i data-icon="calendar" class="h-4 w-4"></i> Hemen Randevu Al
+          </a>
+          <button type="button" class="lock-btn js-admin-lock" aria-label="Yönetici Girişi" title="Yönetici Girişi">
+            <i data-icon="lock" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <!-- Mobil butonlar -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button type="button" class="lock-btn js-admin-lock" aria-label="Yönetici Girişi" title="Yönetici Girişi">
+            <i data-icon="lock" class="h-4 w-4"></i>
+          </button>
+          <button type="button" id="menu-toggle" class="lock-btn !text-gold-300" aria-label="Menüyü aç" aria-expanded="false">
+            <i data-icon="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobil açılır menü -->
+      <div id="mobile-menu" class="hidden border-t border-white/5 bg-ink-950/95 backdrop-blur-xl lg:hidden">
+        <div class="space-y-1 px-4 py-5">
+          <a href="#hizmetler" class="mobile-link"><i data-icon="scissors" class="h-4 w-4"></i> Hizmetler</a>
+          <a href="#hakkimizda" class="mobile-link"><i data-icon="award" class="h-4 w-4"></i> Hakkımızda</a>
+          <a href="#iletisim" class="mobile-link"><i data-icon="map-pin" class="h-4 w-4"></i> İletişim / Konum</a>
+          <a href="#randevu" class="btn btn-gold btn-lg mt-4 w-full"><i data-icon="calendar" class="h-5 w-5"></i> Hemen Randevu Al</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ---------- HERO ---------- -->
+      <section id="top" class="relative flex min-h-screen items-center overflow-hidden pt-20">
+        <!-- Arka plan: banner + karartma + altın ışıltı -->
+        <div class="pointer-events-none absolute inset-0">
+          <div data-asset-bg="banner" style="background-image: url('banner.png')" class="hero-bg absolute inset-0 bg-cover bg-center"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-ink-950/80 via-ink-950/85 to-ink-950"></div>
+          <div class="hero-radial absolute inset-0"></div>
+        </div>
+
+        <div class="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <!-- Metin alanı -->
+          <div class="reveal text-center lg:text-left">
+            <span class="eyebrow">Saçınıza Değer Katın</span>
+            <h1 class="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl">
+              Tarzını Yenile,<br />
+              <span class="text-gold-gradient">Sıra Bekleme</span>
+            </h1>
+            <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0">
+              Randevunu saniyeler içinde kolayca al, dükkanda sıra beklemeden kaliteli saç ve sakal kesiminin keyfini çıkar.
+            </p>
+            <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+              <a href="#randevu" class="btn btn-gold btn-lg">
+                <i data-icon="calendar" class="h-5 w-5"></i> Hemen Randevu Al
+                <i data-icon="arrow-right" class="h-5 w-5"></i>
+              </a>
+              <a href="#hizmetler" class="btn btn-outline btn-lg">Hizmetleri İncele</a>
+            </div>
+            <ul class="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-3 text-left lg:mx-0">
+              <li class="hero-feature"><i data-icon="scissors" class="h-5 w-5 text-gold-400"></i><span>Saç &amp; Sakal Kesimi</span></li>
+              <li class="hero-feature"><i data-icon="shield" class="h-5 w-5 text-gold-400"></i><span>Temiz &amp; Hijyenik</span></li>
+              <li class="hero-feature"><i data-icon="clock" class="h-5 w-5 text-gold-400"></i><span>Sıra Bekleme Yok</span></li>
+            </ul>
+          </div>
+
+          <!-- Logo vitrini -->
+          <div class="reveal relative flex justify-center" style="transition-delay:150ms">
+            <div class="float-y relative">
+              <div class="hero-logo-frame">
+                <div class="inner"><img src="logo.png" data-asset="logo" alt="DK Hair Style amblemi" class="asset-img" /></div>
+              </div>
+              <div class="hero-chip -left-4 top-10 sm:-left-10">
+                <i data-icon="scissors" class="h-5 w-5 text-gold-400"></i>
+                <div><b>Temiz İşçilik</b><span>Özenli Kesim</span></div>
+              </div>
+              <div class="hero-chip -right-3 bottom-12 sm:-right-8">
+                <i data-icon="clock" class="h-5 w-5 text-gold-400"></i>
+                <div><b>Tam Saatinde</b><span>Sıra Bekleme Yok</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#hizmetler" class="scroll-indicator" aria-label="Aşağı kaydır"><span></span></a>
+      </section>
+
+      <!-- ---------- KAYAN ŞERİT ---------- -->
+      <div class="marquee border-y border-gold-500/10 bg-ink-900/70 py-4" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Saç Kesimi</span><b>✦</b><span>Sakal Tıraşı</span><b>✦</b><span>Saç &amp; Sakal Kesimi</span><b>✦</b><span>Saç Yıkama &amp; Fön</span><b>✦</b><span>Çocuk Saç Kesimi</span><b>✦</b>
+          <span>Saç Kesimi</span><b>✦</b><span>Sakal Tıraşı</span><b>✦</b><span>Saç &amp; Sakal Kesimi</span><b>✦</b><span>Saç Yıkama &amp; Fön</span><b>✦</b><span>Çocuk Saç Kesimi</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- ---------- HİZMETLER & FİYAT LİSTESİ ---------- -->
+      <section id="hizmetler" class="relative py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal mx-auto max-w-2xl text-center">
+            <span class="eyebrow">Hizmetlerimiz</span>
+            <h2 class="mt-5 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">Hizmetler &amp; <span class="text-gold-gradient">Fiyat Listesi</span></h2>
+            <p class="mt-5 text-zinc-400">İhtiyacın olan işlemi seç, uygun saatleri gör ve kolayca randevunu al. Temiz işçilik, şeffaf fiyatlar.</p>
+          </div>
+          <div id="services-grid" class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- ---------- HAKKIMIZDA ---------- -->
+      <section id="hakkimizda" class="relative overflow-hidden py-24 sm:py-32">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-gold-500/[0.03] to-transparent"></div>
+        <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div class="reveal relative">
+            <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-gold-500/20 via-transparent to-gold-500/10 blur-2xl"></div>
+            <div class="card relative overflow-hidden p-2">
+              <img src="banner.png" data-asset="banner" alt="DK Hair Style salon tanıtım görseli" class="asset-img aspect-[2.5/1] w-full rounded-2xl object-cover" />
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="card stat-card"><b class="text-gold-gradient">30 dk</b><span>Planlı Randevu</span></div>
+              <div class="card stat-card"><b class="text-gold-gradient">%100</b><span>Temiz Ekipman</span></div>
+              <div class="card stat-card"><b class="text-gold-gradient">7/24</b><span>Online Randevu</span></div>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay:120ms">
+            <span class="eyebrow">Hakkımızda</span>
+            <h2 class="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">Saçınıza <span class="text-gold-gradient">Değer Katın</span></h2>
+            <p class="mt-6 leading-relaxed text-zinc-400">
+              <b class="font-semibold text-zinc-200">DK Hair Style</b> olarak yeni açılan dükkanımızda hedefimiz net: samimi esnaf sıcaklığını düzenli, temiz ve özenli bir berberlik anlayışıyla buluşturmak.
+            </p>
+            <p class="mt-4 leading-relaxed text-zinc-400">
+              Saç kesimi, sakal tıraşı, çocuk tıraşı ve fön işlemlerinde acelesiz, temiz işçilikle çalışıyoruz. Online randevu sistemiyle dükkanda sıra beklemeden, tam seçtiğin saatte koltuğuna oturabilirsin.
+            </p>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="feature-item"><span class="icon-badge"><i data-icon="scissors" class="h-5 w-5"></i></span><div><b>Özenli Kesim</b><p>İstediğin modele uygun temiz işçilik</p></div></div>
+              <div class="feature-item"><span class="icon-badge"><i data-icon="shield" class="h-5 w-5"></i></span><div><b>Hijyenik Ekipman</b><p>Her tıraş öncesi düzenli temizlik</p></div></div>
+              <div class="feature-item"><span class="icon-badge"><i data-icon="users" class="h-5 w-5"></i></span><div><b>Samimi Ortam</b><p>Güler yüzlü esnaf sıcaklığı</p></div></div>
+              <div class="feature-item"><span class="icon-badge"><i data-icon="clock" class="h-5 w-5"></i></span><div><b>Sıra Bekleme Yok</b><p>Randevu saatinde koltuğun hazır</p></div></div>
+            </div>
+            <a href="#randevu" class="btn btn-gold btn-lg mt-10">Randevu Oluştur <i data-icon="arrow-right" class="h-5 w-5"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- RANDEVU MODÜLÜ ---------- -->
+      <section id="randevu" class="relative py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal mx-auto max-w-2xl text-center">
+            <span class="eyebrow">Online Randevu</span>
+            <h2 class="mt-5 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">Hemen <span class="text-gold-gradient">Randevu Al</span></h2>
+            <p class="mt-5 text-zinc-400">Dört kolay adımda randevunuzu oluşturun. Sistem, seçtiğiniz işlemin süresine göre uygun saatleri otomatik olarak hesaplar.</p>
+          </div>
+
+          <div class="mt-14 grid items-start gap-6 lg:grid-cols-3">
+            <!-- Sihirbaz kartı -->
+            <div id="booking-card" class="card overflow-hidden lg:col-span-2">
+              <div id="booking-stepper" class="flex items-center gap-2 border-b border-white/5 px-5 py-5 sm:gap-3 sm:px-8"></div>
+
+              <div class="min-h-[440px] p-5 sm:p-8">
+                <!-- Adım 1: Hizmet -->
+                <div class="step-panel" data-step-panel="1">
+                  <h3 class="text-xl font-bold text-white">Hizmet Seçimi</h3>
+                  <p class="mt-1 text-sm text-zinc-400">Bir veya birden fazla hizmet seçebilirsiniz.</p>
+                  <div id="booking-services" class="mt-6 grid gap-3 sm:grid-cols-2"></div>
+                  <div id="booking-duration-info" class="mt-5"></div>
+                </div>
+
+                <!-- Adım 2: Tarih -->
+                <div class="step-panel hidden" data-step-panel="2">
+                  <h3 class="text-xl font-bold text-white">Tarih Seçimi</h3>
+                  <p class="mt-1 text-sm text-zinc-400">Geçmiş tarihler ve dükkanın kapalı olduğu günler seçilemez.</p>
+                  <div id="booking-calendar" class="mt-6"></div>
+                </div>
+
+                <!-- Adım 3: Saat -->
+                <div class="step-panel hidden" data-step-panel="3">
+                  <h3 class="text-xl font-bold text-white">Saat Seçimi</h3>
+                  <p id="booking-slot-subtitle" class="mt-1 text-sm text-zinc-400"></p>
+                  <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-400">
+                    <span class="legend"><i class="legend-dot legend-available"></i> Müsait</span>
+                    <span class="legend"><i class="legend-dot legend-selected"></i> Seçili</span>
+                    <span class="legend"><i class="legend-dot legend-booked"></i> Dolu / Kapalı</span>
+                    <span class="legend"><i class="legend-dot legend-insufficient"></i> Süre yetersiz</span>
+                    <span class="legend"><i class="legend-dot legend-past"></i> Geçmiş</span>
+                  </div>
+                  <div id="booking-slots" class="mt-6"></div>
+                </div>
+
+                <!-- Adım 4: Bilgiler & Onay -->
+                <div class="step-panel hidden" data-step-panel="4">
+                  <h3 class="text-xl font-bold text-white">Bilgileriniz &amp; Onay</h3>
+                  <p class="mt-1 text-sm text-zinc-400">Randevunuzu tamamlamak için iletişim bilgilerinizi girin.</p>
+                  <form id="booking-form" class="mt-6 grid gap-5" novalidate>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label for="customer-name" class="label">Ad Soyad *</label>
+                        <div class="input-icon">
+                          <i data-icon="user" class="h-4 w-4"></i>
+                          <input id="customer-name" type="text" class="input" placeholder="Örn: Ahmet Yılmaz" autocomplete="name" maxlength="60" />
+                        </div>
+                        <p class="field-error hidden" data-error-for="customer-name"></p>
+                      </div>
+                      <div>
+                        <label for="customer-phone" class="label">Cep Telefonu *</label>
+                        <div class="input-icon">
+                          <i data-icon="phone" class="h-4 w-4"></i>
+                          <input id="customer-phone" type="tel" class="input" placeholder="05XX XXX XX XX" autocomplete="tel" inputmode="tel" />
+                        </div>
+                        <p class="field-error hidden" data-error-for="customer-phone"></p>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="customer-note" class="label">Not (isteğe bağlı)</label>
+                      <textarea id="customer-note" rows="2" class="input resize-none" maxlength="200" placeholder="Berberinize iletmek istediğiniz bir not var mı?"></textarea>
+                    </div>
+                    <div id="booking-recap"></div>
+                    <button type="submit" class="hidden" aria-hidden="true" tabindex="-1"></button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Sihirbaz navigasyonu -->
+              <div class="flex items-center justify-between gap-3 border-t border-white/5 bg-black/20 px-5 py-4 sm:px-8">
+                <button type="button" id="booking-prev" class="btn btn-ghost"><i data-icon="chevron-left" class="h-4 w-4"></i> Geri</button>
+                <p id="booking-hint" class="hidden flex-1 text-center text-xs text-zinc-500 sm:block"></p>
+                <button type="button" id="booking-next" class="btn btn-gold"></button>
+              </div>
+            </div>
+
+            <!-- Özet kartı -->
+            <aside class="space-y-6 lg:sticky lg:top-28">
+              <div id="booking-summary" class="card p-6"></div>
+              <div class="card flex items-start gap-4 p-5">
+                <span class="icon-badge shrink-0"><i data-icon="shield" class="h-5 w-5"></i></span>
+                <div class="text-sm">
+                  <b class="text-white">Güvenli &amp; Çakışmasız</b>
+                  <p class="mt-1 text-zinc-400">Her saat yalnızca tek müşteriye ayrılır. Ödeme hizmet sonrası dükkanda yapılır.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- İLETİŞİM & KONUM ---------- -->
+      <section id="iletisim" class="relative py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal mx-auto max-w-2xl text-center">
+            <span class="eyebrow">İletişim &amp; Konum</span>
+            <h2 class="mt-5 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">Bizi <span class="text-gold-gradient">Ziyaret Edin</span></h2>
+            <p class="mt-5 text-zinc-400">Sorularınız için bize ulaşın ya da doğrudan salonumuza uğrayın. Kahveniz bizden.</p>
+          </div>
+
+          <div class="mt-16 grid gap-6 lg:grid-cols-5">
+            <div class="space-y-6 lg:col-span-2">
+              <div class="card reveal flex gap-4 p-6">
+                <span class="icon-badge shrink-0"><i data-icon="map-pin" class="h-5 w-5"></i></span>
+                <div class="min-w-0">
+                  <h3 class="font-semibold text-white">Adres</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-zinc-400" data-bind="address"></p>
+                  <a id="info-directions" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300 hover:text-gold-100">Yol Tarifi Al <i data-icon="arrow-right" class="h-4 w-4"></i></a>
+                </div>
+              </div>
+
+              <div class="card reveal flex gap-4 p-6">
+                <span class="icon-badge shrink-0"><i data-icon="phone" class="h-5 w-5"></i></span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-semibold text-white">Telefon</h3>
+                  <a data-bind-href="tel" data-bind="phone" class="mt-1 block text-lg font-semibold text-zinc-200 hover:text-gold-300"></a>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <a data-bind-href="tel" class="btn btn-outline btn-sm"><i data-icon="phone" class="h-4 w-4"></i> Ara</a>
+                    <a data-bind-href="whatsapp" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i data-icon="message" class="h-4 w-4"></i> WhatsApp</a>
+                    <a data-bind-href="instagram" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i data-icon="instagram" class="h-4 w-4"></i> Instagram</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card reveal p-6">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-4">
+                    <span class="icon-badge shrink-0"><i data-icon="clock" class="h-5 w-5"></i></span>
+                    <h3 class="font-semibold text-white">Çalışma Saatleri</h3>
+                  </div>
+                  <span id="info-open-status"></span>
+                </div>
+                <ul id="info-hours" class="mt-5 space-y-1 text-sm"></ul>
+              </div>
+            </div>
+
+            <div class="card reveal map-frame relative min-h-[360px] overflow-hidden lg:col-span-3">
+              <iframe id="info-map" title="DK Hair Style konum haritası" class="absolute inset-0 h-full w-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ---------- ALT BİLGİ (FOOTER) ---------- -->
+    <footer class="relative border-t border-gold-500/10 bg-ink-900/60">
+      <div class="gold-line absolute inset-x-0 top-0"></div>
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <a href="#top" class="flex items-center gap-3">
+            <span class="logo-badge"><img src="logo.png" data-asset="logo" alt="DK Hair Style logosu" class="asset-img" /></span>
+            <span class="leading-none">
+              <span class="block font-display text-lg font-semibold tracking-[0.22em] text-gold-gradient">DK HAIR</span>
+              <span class="-mt-0.5 block font-script text-xl text-gold-300">Style</span>
+            </span>
+          </a>
+          <p class="mt-5 max-w-xs text-sm leading-relaxed text-zinc-500">Saçınıza Değer Katın. Sıra beklemeden, tam saatinde kaliteli saç ve sakal kesimi için dükkanımıza bekleriz.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-widest text-gold-300">Hızlı Erişim</h4>
+          <ul class="mt-5 space-y-2.5 text-sm">
+            <li><a href="#hizmetler" class="footer-link">Hizmetler &amp; Fiyatlar</a></li>
+            <li><a href="#hakkimizda" class="footer-link">Hakkımızda</a></li>
+            <li><a href="#randevu" class="footer-link">Online Randevu</a></li>
+            <li><a href="#iletisim" class="footer-link">İletişim / Konum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-widest text-gold-300">İletişim</h4>
+          <ul class="mt-5 space-y-3 text-sm text-zinc-400">
+            <li class="flex gap-3"><i data-icon="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold-500"></i><span data-bind="address"></span></li>
+            <li class="flex gap-3"><i data-icon="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold-500"></i><a data-bind-href="tel" data-bind="phone" class="hover:text-gold-300"></a></li>
+            <li class="flex gap-3"><i data-icon="clock" class="mt-0.5 h-4 w-4 shrink-0 text-gold-500"></i><span data-bind="hoursShort"></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-zinc-600 sm:flex-row sm:px-6 lg:px-8">
+          <p>© <span id="year"></span> DK Hair Style. Tüm hakları saklıdır.</p>
+          <p class="flex items-center gap-2">Sevgiyle tasarlandı <span class="text-gold-500">♥</span>
+            <button type="button" class="js-admin-lock ml-2 inline-flex items-center gap-1 text-zinc-700 transition hover:text-gold-400" title="Yönetici Girişi"><i data-icon="lock" class="h-3 w-3"></i></button>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       2) BERBER YÖNETİM PANELİ
+       ===================================================================== -->
+  <div id="admin-view" class="hidden min-h-screen">
+    <header class="sticky top-0 z-30 border-b border-gold-500/10 bg-ink-950/85 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3">
+          <span class="logo-badge"><img src="logo.png" data-asset="logo" alt="DK Hair Style logosu" class="asset-img" /></span>
+          <div class="leading-tight">
+            <p class="font-display text-sm font-semibold tracking-[0.2em] text-gold-gradient sm:text-base">DK HAIR STYLE</p>
+            <p class="text-[11px] uppercase tracking-widest text-zinc-500">Yönetim Paneli</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#top" class="btn btn-ghost btn-sm"><i data-icon="home" class="h-4 w-4"></i><span class="hidden sm:inline">Siteye Dön</span></a>
+          <button type="button" id="admin-logout" class="btn btn-danger btn-sm"><i data-icon="logout" class="h-4 w-4"></i><span class="hidden sm:inline">Çıkış</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <h1 class="text-2xl font-bold text-white sm:text-3xl">Hoş geldin, <span class="text-gold-gradient">Usta</span> ✂️</h1>
+          <p id="admin-today" class="mt-1 text-sm text-zinc-500"></p>
+        </div>
+      </div>
+
+      <!-- İstatistik kartları -->
+      <div id="admin-stats" class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"></div>
+
+      <!-- Sekmeler -->
+      <div class="no-scrollbar mt-8 flex gap-2 overflow-x-auto rounded-2xl border border-white/5 bg-ink-900/70 p-1.5" role="tablist">
+        <button type="button" class="tab-btn is-active" data-admin-tab="appointments" role="tab"><i data-icon="list" class="h-4 w-4"></i> Randevular</button>
+        <button type="button" class="tab-btn" data-admin-tab="availability" role="tab"><i data-icon="grid" class="h-4 w-4"></i> Müsaitlik</button>
+        <button type="button" class="tab-btn" data-admin-tab="services" role="tab"><i data-icon="tag" class="h-4 w-4"></i> Hizmetler &amp; Fiyatlar</button>
+        <button type="button" class="tab-btn" data-admin-tab="settings" role="tab"><i data-icon="settings" class="h-4 w-4"></i> Ayarlar</button>
+      </div>
+
+      <!-- ---- Sekme: Randevular ---- -->
+      <section data-admin-panel="appointments" class="mt-6">
+        <div class="card flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-end">
+          <div class="grid flex-1 gap-3 sm:grid-cols-3">
+            <div>
+              <label for="filter-date" class="label">Tarih</label>
+              <input type="date" id="filter-date" class="input" />
+            </div>
+            <div>
+              <label for="filter-status" class="label">Durum</label>
+              <select id="filter-status" class="input">
+                <option value="all">Tümü</option>
+                <option value="active">Bekleyen</option>
+                <option value="completed">Tamamlandı</option>
+                <option value="cancelled">İptal</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-search" class="label">Ara</label>
+              <div class="input-icon">
+                <i data-icon="search" class="h-4 w-4"></i>
+                <input type="search" id="filter-search" class="input" placeholder="İsim veya telefon" />
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-ghost btn-sm" data-quick-date="today">Bugün</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-quick-date="tomorrow">Yarın</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-quick-date="all">Tüm Tarihler</button>
+          </div>
+        </div>
+        <div id="admin-appointments-summary" class="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-400"></div>
+        <div id="admin-appointments-list" class="mt-4 space-y-3"></div>
+      </section>
+
+      <!-- ---- Sekme: Müsaitlik (Manuel slot kapatma) ---- -->
+      <section data-admin-panel="availability" class="mt-6 hidden">
+        <div class="card p-5 sm:p-6">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 class="text-lg font-bold text-white">Müsaitlik Yönetimi</h2>
+              <p class="mt-1 text-sm text-zinc-400">Mola, erken çıkış veya acil durumlar için saat kutularına tıklayarak o saati müşterilere kapatın ya da tekrar açın.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="avail-prev" class="btn btn-ghost btn-icon" aria-label="Önceki gün"><i data-icon="chevron-left" class="h-4 w-4"></i></button>
+              <input type="date" id="avail-date" class="input !w-auto" />
+              <button type="button" id="avail-next" class="btn btn-ghost btn-icon" aria-label="Sonraki gün"><i data-icon="chevron-right" class="h-4 w-4"></i></button>
+              <button type="button" id="avail-today" class="btn btn-ghost btn-sm">Bugün</button>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-5">
+            <p id="avail-date-label" class="font-semibold text-gold-200"></p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-400">
+              <span class="legend"><i class="legend-dot legend-available"></i> Açık (kapatmak için tıkla)</span>
+              <span class="legend"><i class="legend-dot legend-booked"></i> Kapalı (açmak için tıkla)</span>
+              <span class="legend"><i class="legend-dot legend-selected"></i> Randevulu</span>
+            </div>
+          </div>
+          <div id="avail-grid" class="mt-5"></div>
+          <div class="mt-6 flex flex-wrap gap-3 border-t border-white/5 pt-5">
+            <button type="button" id="avail-block-all" class="btn btn-danger btn-sm"><i data-icon="lock" class="h-4 w-4"></i> Tüm Günü Kapat</button>
+            <button type="button" id="avail-open-all" class="btn btn-success btn-sm"><i data-icon="undo" class="h-4 w-4"></i> Kapatmaları Kaldır</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- Sekme: Hizmetler ---- -->
+      <section data-admin-panel="services" class="mt-6 hidden">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-lg font-bold text-white">Hizmet &amp; Fiyat Yönetimi</h2>
+            <p class="mt-1 text-sm text-zinc-400">30 dk'ya kadar süren işlemler 1 blok, 31–60 dk arası işlemler ardışık 2 blok ayırır.</p>
+          </div>
+          <button type="button" id="add-service-btn" class="btn btn-gold"><i data-icon="plus" class="h-4 w-4"></i> Yeni Hizmet</button>
+        </div>
+        <div id="admin-services-list" class="mt-6 grid gap-4 md:grid-cols-2"></div>
+      </section>
+
+      <!-- ---- Sekme: Ayarlar ---- -->
+      <section data-admin-panel="settings" class="mt-6 hidden">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <form id="settings-hours-form" class="card p-6" novalidate>
+            <div class="flex items-center gap-3"><span class="icon-badge"><i data-icon="clock" class="h-5 w-5"></i></span><h2 class="text-lg font-bold text-white">Çalışma Saatleri</h2></div>
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div><label for="set-open" class="label">Açılış</label><select id="set-open" class="input"></select></div>
+              <div><label for="set-close" class="label">Kapanış</label><select id="set-close" class="input"></select></div>
+            </div>
+            <p class="label mt-6">Çalışma Günleri</p>
+            <div id="set-workdays" class="flex flex-wrap gap-2"></div>
+            <button type="submit" class="btn btn-gold mt-6 w-full sm:w-auto"><i data-icon="check" class="h-4 w-4"></i> Saatleri Kaydet</button>
+          </form>
+
+          <form id="settings-info-form" class="card p-6" novalidate>
+            <div class="flex items-center gap-3"><span class="icon-badge"><i data-icon="map-pin" class="h-5 w-5"></i></span><h2 class="text-lg font-bold text-white">Dükkan Bilgileri</h2></div>
+            <div class="mt-6 space-y-4">
+              <div><label for="set-address" class="label">Adres</label><textarea id="set-address" rows="2" class="input resize-none"></textarea></div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div><label for="set-phone" class="label">Telefon</label><input id="set-phone" type="tel" class="input" placeholder="05XX XXX XX XX" /></div>
+                <div><label for="set-instagram" class="label">Instagram kullanıcı adı</label><input id="set-instagram" type="text" class="input" placeholder="dkhairstyle" /></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold mt-6 w-full sm:w-auto"><i data-icon="check" class="h-4 w-4"></i> Bilgileri Kaydet</button>
+          </form>
+
+          <form id="settings-pin-form" class="card p-6" novalidate>
+            <div class="flex items-center gap-3"><span class="icon-badge"><i data-icon="lock" class="h-5 w-5"></i></span><h2 class="text-lg font-bold text-white">PIN Değiştir</h2></div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-3">
+              <div><label for="pin-current" class="label">Mevcut PIN</label><input id="pin-current" type="password" inputmode="numeric" maxlength="8" class="input" autocomplete="current-password" /></div>
+              <div><label for="pin-new" class="label">Yeni PIN</label><input id="pin-new" type="password" inputmode="numeric" maxlength="8" class="input" autocomplete="new-password" /></div>
+              <div><label for="pin-confirm" class="label">Yeni PIN (Tekrar)</label><input id="pin-confirm" type="password" inputmode="numeric" maxlength="8" class="input" autocomplete="new-password" /></div>
+            </div>
+            <p class="mt-3 text-xs text-zinc-500">PIN 4–8 haneli rakamlardan oluşmalıdır.</p>
+            <button type="submit" class="btn btn-gold mt-6 w-full sm:w-auto"><i data-icon="shield" class="h-4 w-4"></i> PIN'i Güncelle</button>
+          </form>
+
+          <div class="card border-red-500/20 p-6">
+            <div class="flex items-center gap-3"><span class="icon-badge !border-red-500/30 !bg-red-500/10 !text-red-300"><i data-icon="trash" class="h-5 w-5"></i></span><h2 class="text-lg font-bold text-white">Veri Yönetimi</h2></div>
+            <p class="mt-4 text-sm leading-relaxed text-zinc-400">Tüm veriler bu tarayıcının yerel depolamasında (localStorage) saklanır. Aşağıdaki işlem tüm randevuları, hizmetleri ve ayarları silerek örnek verileri yeniden yükler.</p>
+            <button type="button" id="reset-data-btn" class="btn btn-danger mt-6"><i data-icon="undo" class="h-4 w-4"></i> Örnek Verilere Sıfırla</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       3) MODALLAR
+       ===================================================================== -->
+
+  <!-- Yönetici girişi -->
+  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel max-w-sm">
+      <div class="card relative p-8 text-center">
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat"><i data-icon="x" class="h-5 w-5"></i></button>
+        <span class="icon-badge mx-auto !h-16 !w-16 !rounded-2xl"><i data-icon="lock" class="h-7 w-7"></i></span>
+        <h3 id="login-title" class="mt-5 text-xl font-bold text-white">Yönetici Girişi</h3>
+        <p class="mt-2 text-sm text-zinc-400">Yönetim paneline erişmek için PIN kodunuzu girin.</p>
+        <form id="login-form" class="mt-6 space-y-4" novalidate>
+          <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" class="input text-center text-2xl font-bold tracking-[0.6em]" placeholder="••••" aria-label="PIN kodu" />
+          <p id="login-error" class="field-error hidden"></p>
+          <button type="submit" id="login-submit" class="btn btn-gold btn-lg w-full">Giriş Yap</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Randevu başarı / onay -->
+  <div id="success-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel max-w-md">
+      <div class="card relative overflow-hidden p-7 text-center sm:p-8">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-gold-500/15 to-transparent"></div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat"><i data-icon="x" class="h-5 w-5"></i></button>
+        <div class="success-check">
+          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+        </div>
+        <h3 id="success-title" class="relative mt-5 text-2xl font-bold text-white">Randevunuz Oluşturuldu!</h3>
+        <p class="relative mt-2 text-sm text-zinc-400">Sizi DK Hair Style'da ağırlamak için sabırsızlanıyoruz.</p>
+        <div id="success-ticket" class="ticket mt-6 text-left"></div>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <button type="button" id="success-ics" class="btn btn-outline"><i data-icon="download" class="h-4 w-4"></i> Takvime Ekle</button>
+          <button type="button" class="btn btn-gold" data-close-modal>Tamam</button>
+        </div>
+        <p class="mt-4 text-[11px] text-zinc-500">Randevu saatinizden 5 dakika önce salonda olmanızı rica ederiz.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hizmet ekle / düzenle -->
+  <div id="service-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel max-w-lg">
+      <form id="service-form" class="card relative p-6 sm:p-8" novalidate>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat"><i data-icon="x" class="h-5 w-5"></i></button>
+        <h3 id="service-modal-title" class="text-xl font-bold text-white">Yeni Hizmet</h3>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="svc-name" class="label">Hizmet Adı *</label>
+            <input id="svc-name" type="text" class="input" maxlength="40" placeholder="Örn: Saç Kesimi" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="svc-duration" class="label">Süre (dk) *</label>
+              <input id="svc-duration" type="number" min="5" max="180" step="5" class="input" placeholder="30" />
+            </div>
+            <div>
+              <label for="svc-price" class="label">Fiyat (₺) *</label>
+              <input id="svc-price" type="number" min="0" step="10" class="input" placeholder="250" />
+            </div>
+          </div>
+          <p id="svc-block-hint" class="rounded-xl border border-gold-500/20 bg-gold-500/5 px-4 py-3 text-xs text-gold-200"></p>
+          <div>
+            <label for="svc-icon" class="label">İkon</label>
+            <select id="svc-icon" class="input"></select>
+          </div>
+          <div>
+            <label for="svc-desc" class="label">Açıklama</label>
+            <textarea id="svc-desc" rows="2" maxlength="140" class="input resize-none" placeholder="Kısa bir açıklama"></textarea>
+          </div>
+          <label class="flex cursor-pointer items-center gap-3 text-sm text-zinc-300">
+            <input id="svc-active" type="checkbox" class="toggle" checked /> Müşterilere göster (aktif)
+          </label>
+        </div>
+        <div class="mt-7 flex justify-end gap-3">
+          <button type="button" class="btn btn-ghost" data-close-modal>Vazgeç</button>
+          <button type="submit" class="btn btn-gold"><i data-icon="check" class="h-4 w-4"></i> Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Onay penceresi (genel) -->
+  <div id="confirm-modal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel max-w-sm">
+      <div class="card p-7 text-center">
+        <span id="confirm-icon" class="icon-badge mx-auto !h-14 !w-14 !rounded-2xl"><i data-icon="alert" class="h-6 w-6"></i></span>
+        <h3 id="confirm-title" class="mt-5 text-lg font-bold text-white"></h3>
+        <p id="confirm-message" class="mt-2 text-sm leading-relaxed text-zinc-400"></p>
+        <div class="mt-7 grid grid-cols-2 gap-3">
+          <button type="button" class="btn btn-ghost" data-close-modal>Vazgeç</button>
+          <button type="button" id="confirm-ok" class="btn btn-gold">Onayla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirimler -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       4) UYGULAMA BETİKLERİ (yükleme sırası önemlidir)
+       ===================================================================== -->
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/slots.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
